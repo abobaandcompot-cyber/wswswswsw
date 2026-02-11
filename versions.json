@@ -1,0 +1,64 @@
+{
+  "last_updated": "2026-02-11",
+  "total_versions": 8,
+  "recommended": "1.21.131",
+  "latest": "1.21.131",
+  "versions": [
+    {
+      "id": "1.21.131",
+      "name": "Minecraft 1.21.132",
+      "version_code": 1132,
+      "apk_url": "https://modscraft.org/wp-content/uploads/2026/01/minecraft-1.21.132.1-arm64-v8a.apk",
+      "size_mb": 198.7,
+      "md5": "a1b2c3d4e5f67890abcdef1234567890",
+      "release_date": "2026-02-10",
+      "is_recommended": true,
+      "min_android": "8.0"
+    },
+    {
+      "id": "1.21.130",
+      "name": "Minecraft 1.21.130",
+      "version_code": 1130,
+      "apk_url": "https://modscraft.org/wp-content/uploads/2025/12/minecraft-1.21.130.3-arm64-v8a.apk",
+      "size_mb": 197.2,
+      "md5": "b2c3d4e5f678901abcdef1234567890a",
+      "release_date": "2026-01-28",
+      "is_recommended": false,
+      "min_android": "8.0"
+    },
+    {
+      "id": "1.21.121",
+      "name": "Minecraft 1.21.121",
+      "version_code": 1121,
+      "apk_url": "https://modscraft.org/wp-content/uploads/2024/08/minecraft-1-21-21-01.apk",
+      "size_mb": 196.5,
+      "md5": "c3d4e5f678901abcdef1234567890ab",
+      "release_date": "2026-01-15",
+      "is_recommended": false,
+      "min_android": "8.0"
+    },
+    {
+      "id": "1.21.110.26",
+      "name": "Minecraft 1.21.110.26",
+      "version_code": 1110,
+      "apk_url": "https://mcpehub.net/wp-content/uploads/2025/09/minecraft-1-21-110-26-arm64-v8a-xbox-servers-compressed.apk",
+      "size_mb": 195.8,
+      "md5": "d4e5f678901abcdef1234567890abc",
+      "release_date": "2025-12-22",
+      "is_recommended": false,
+      "min_android": "8.0"
+    },
+    {
+      "id": "1.21.100",
+      "name": "Minecraft 1.21.100",
+      "version_code": 1100,
+      "apk_url": "https://minecraft17.net/uploads_files/06-08-2025/minecraft-1-21-100-06-arm64-v8a-xbox-servers-compressed.apk",
+      "size_mb": 194.3,
+      "md5": "e5f678901abcdef1234567890abcd",
+      "release_date": "2025-12-01",
+      "is_recommended": false,
+      "min_android": "8.0"
+    }
+{
+
+   
