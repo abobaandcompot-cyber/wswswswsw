@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bedrock Launcher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(145deg, #0a0f1e, #1a1f2e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        
+        .launcher {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(18, 25, 40, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        h1 {
+            font-size: 32px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+        }
+        
+        .subtitle {
+            color: #a0b3d9;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        
+        .input-group {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #4facfe;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        h3 {
+            color: white;
+            font-size: 18px;
+        }
+        
+        .refresh-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        .refresh-btn:hover {
+            background: rgba(79,172,254,0.3);
+            border-color: #4facfe;
+        }
+        
+        .version-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 450px;
+            overflow-y: auto;
+            padding-right: 4px;
+            margin-bottom: 16px;
+        }
+        
+        .version-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.2s;
+        }
+        
+        .version-card:hover {
+            background: rgba(79,172,254,0.15);
+            border-color: #4facfe;
+            transform: translateY(-2px);
+        }
+        
+        .version-info h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: white;
+        }
+        
+        .version-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #9cb3d9;
+        }
+        
+        .badge {
+            background: linear-gradient(145deg, #4facfe, #00f2fe);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 8px;
+        }
+        
+        .download-btn {
+            background: linear-gradient(145deg, #4facfe, #00f2fe);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 20px rgba(79,172,254,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(79,172,254,0.5);
+        }
+        
+        .status-card {
+            background: rgba(21,30,44,0.95);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 16px;
+            border: 1px solid #4facfe;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(79,172,254,0.2);
+            border-top-color: #4facfe;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .version-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .version-list::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .version-list::-webkit-scrollbar-thumb {
+            background: #4facfe;
+            border-radius: 4px;
+        }
+        
+        @media (max-width: 400px) {
+            .version-card {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .download-btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="launcher">
+        <h1>⛏️ Bedrock Launcher</h1>
+        <p class="subtitle">Авто-загрузка версий с GitHub</p>
+        
+        <!-- Никнейм -->
+        <div class="input-group">
+            <input type="text" id="nickname" placeholder="Введите никнейм" autocomplete="off" maxlength="16">
+        </div>
+        
+        <!-- Шапка с кнопкой -->
+        <div class="header-actions">
+            <h3>📋 Доступные версии</h3>
+            <button onclick="loadVersions()" class="refresh-btn">
+                <span>🔄</span> Обновить
+            </button>
+        </div>
+        
+        <!-- Список версий -->
+        <div id="versionList" class="version-list">
+            <div class="loading">
+                <div class="spinner"></div>
+                <span style="color: #a0b3d9;">Загрузка версий...</span>
+            </div>
+        </div>
+        
+        <!-- Статус загрузки -->
+        <div id="statusContainer" style="display: none;"></div>
+    </div>
+    
+    <script>
+        // ==============================================
+        // ТВОЙ JSON - ВСЁ РАБОТАЕТ!
+        // ==============================================
+        const GITHUB_JSON_URL = 'https://raw.githubusercontent.com/abobaandcompot-cyber/wswswswsw/main/versions.json';
+        
+        // ==============================================
+        // ЗАГРУЗКА ВЕРСИЙ
+        // ==============================================
+        async function loadVersions() {
+            const versionList = document.getElementById('versionList');
+            
+            try {
+                // Показываем загрузку
+                versionList.innerHTML = `
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <span style="color: #a0b3d9;">Загрузка версий с GitHub...</span>
+                    </div>
+                `;
+                
+                // Запрашиваем JSON (с анти-кэшем)
+                const response = await fetch(GITHUB_JSON_URL + '?t=' + Date.now());
+                
+                if (!response.ok) {
+                    throw new Error('Ошибка загрузки');
+                }
+                
+                const data = await response.json();
+                
+                // Проверяем, что есть версии
+                if (!data.versions || data.versions.length === 0) {
+                    throw new Error('Нет версий');
+                }
+                
+                // Сохраняем в кэш
+                localStorage.setItem('cached_versions', JSON.stringify(data.versions));
+                
+                // Отображаем
+                displayVersions(data.versions);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                
+                // Пробуем кэш
+                const cached = localStorage.getItem('cached_versions');
+                if (cached) {
+                    displayVersions(JSON.parse(cached));
+                    showStatus('📦 Кэш', 'Используются сохраненные версии', 'info');
+                } else {
+                    versionList.innerHTML = `
+                        <div style="text-align: center; padding: 40px; color: #ff5252;">
+                            ❌ Не удалось загрузить версии<br>
+                            <span style="font-size: 13px; color: #a0b3d9; margin-top: 8px; display: block;">
+                                Проверь интернет или GitHub Pages
+                            </span>
+                            <button onclick="loadVersions()" style="margin-top: 20px; padding: 12px 24px; background: #4facfe; border: none; border-radius: 30px; color: white; cursor: pointer;">
+                                🔄 Повторить
+                            </button>
+                        </div>
+                    `;
+                }
+            }
+        }
+        
+        // ==============================================
+        // ОТОБРАЖЕНИЕ ВЕРСИЙ
+        // ==============================================
+        function displayVersions(versions) {
+            const versionList = document.getElementById('versionList');
+            
+            // Сортируем: сначала рекомендованные, потом новые
+            const sorted = [...versions].sort((a, b) => {
+                if (a.is_recommended) return -1;
+                if (b.is_recommended) return 1;
+                return (b.version_code || 0) - (a.version_code || 0);
+            });
+            
+            let html = '';
+            
+            sorted.forEach(ver => {
+                const isRecommended = ver.is_recommended ? 
+                    '<span class="badge">⭐ Рекомендуемая</span>' : '';
+                
+                const releaseDate = ver.release_date ? 
+                    ver.release_date.replace(/-/g, '.') : 'Неизвестно';
+                
+                html += `
+                    <div class="version-card">
+                        <div class="version-info">
+                            <h4>${ver.name || 'Minecraft ' + ver.id}</h4>
+                            <div class="version-meta">
+                                <span>📅 ${releaseDate}</span>
+                                <span>💾 ${ver.size_mb || '??'} MB</span>
+                                <span>📱 Android ${ver.min_android || '7.0'}+</span>
+                            </div>
+                            ${isRecommended}
+                        </div>
+                        <button onclick="downloadVersion('${ver.id}', '${ver.apk_url}', '${ver.name || 'Minecraft ' + ver.id}')" class="download-btn">
+                            📥 Скачать
+                        </button>
+                    </div>
+                `;
+            });
+            
+            versionList.innerHTML = html;
+        }
+        
+        // ==============================================
+        // СКАЧИВАНИЕ APK
+        // ==============================================
+        function downloadVersion(versionId, apkUrl, versionName) {
+            const nick = document.getElementById('nickname').value.trim();
+            
+            if (!nick) {
+                alert('⚠️ Введи никнейм!');
+                document.getElementById('nickname').focus();
+                return;
+            }
+            
+            if (nick.length < 3 || nick.length > 16) {
+                alert('❌ Никнейм должен быть от 3 до 16 символов');
+                return;
+            }
+            
+            // Сохраняем ник
+            localStorage.setItem('minecraft_nick', nick);
+            
+            // Показываем статус
+            showStatus('📥 Загрузка', `Скачивание ${versionName}...`, 'download');
+            
+            // Создаем ссылку
+            const link = document.createElement('a');
+            link.href = apkUrl;
+            link.download = `Minecraft_${versionId}.apk`;
+            link.target = '_blank';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Обновляем статус
+            setTimeout(() => {
+                showStatus('📲 Установка', 
+                    `${versionName} скачан!<br><span style="font-size:13px; color:#a0b3d9; display:block; margin-top:8px;">Найди файл в папке Загрузки и нажми на него</span>`, 
+                    'install');
+            }, 2000);
+        }
+        
+        // ==============================================
+        // ПОКАЗ СТАТУСА
+        // ==============================================
+        function showStatus(title, message, type) {
+            const container = document.getElementById('statusContainer');
+            
+            let icon = '📥';
+            if (type === 'install') icon = '📲';
+            if (type === 'success') icon = '✅';
+            if (type === 'info') icon = 'ℹ️';
+            
+            container.style.display = 'block';
+            container.innerHTML = `
+                <div class="status-card">
+                    <div style="font-size: 32px; margin-bottom: 8px;">${icon}</div>
+                    <div style="font-size: 18px; font-weight: bold; margin-bottom: 8px;">${title}</div>
+                    <div style="color: #a0b3d9;">${message}</div>
+                </div>
+            `;
+            
+            // Автоскрытие через 8 секунд
+            setTimeout(() => {
+                container.style.display = 'none';
+            }, 8000);
+        }
+        
+        // ==============================================
+        // ЗАГРУЗКА ПРИ СТАРТЕ
+        // ==============================================
+        window.onload = function() {
+            loadVersions();
+            
+            const savedNick = localStorage.getItem('minecraft_nick');
+            if (savedNick) {
+                document.getElementById('nickname').value = savedNick;
+            }
+            
+            // Автообновление раз в 30 минут
+            setInterval(loadVersions, 1800000);
+        };
+        
+        // Глобальные функции
+        window.loadVersions = loadVersions;
+        window.downloadVersion = downloadVersion;
+    </script>
+</body>
+</html>
